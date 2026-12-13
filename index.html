@@ -82,9 +82,7 @@
     }
 
     .avatar-card-3d {
-      transform-style: preserve-3d;
       transition: transform 0.18s ease-out, box-shadow 0.3s ease;
-      will-change: transform;
     }
 
     .avatar-layer-mid {
@@ -337,30 +335,20 @@
         <div class="lg:col-span-5 flex justify-center">
           <div id="avatar-scene" class="avatar-scene w-full max-w-sm">
             <div id="avatar-card-3d" class="avatar-card-3d relative glass-card rounded-3xl p-6 sm:p-7 border border-cyan-400/30 shadow-2xl shadow-cyan-500/10 flex flex-col items-center text-center">
-              <!-- Top Badge -->
-              <div class="avatar-layer-mid w-full flex items-center justify-between text-[11px] font-mono mb-4">
-                <span class="inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                  3D INTERACTIVE INTRO
-                </span>
-                <span id="voice-status-badge" class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  TAP TO WATCH
-                </span>
-              </div>
 
               <!-- 3D Talking Video Stage -->
               <button id="avatar-speak-trigger" type="button" aria-label="Play Jagadish's Video Introduction" class="relative group cursor-pointer focus:outline-none my-2">
                 <!-- Speaking Pulse Ring -->
                 <div class="speaking-ring absolute -inset-3 rounded-full border-2 border-cyan-400/80 pointer-events-none"></div>
                 <!-- Holographic Glow Disc -->
-                <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-black border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(56,189,248,0.22)] flex items-center justify-center relative overflow-hidden">
+                <div class="w-56 h-56 sm:w-60 sm:h-60 rounded-full bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-emerald-500/20 border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(56,189,248,0.22)] flex items-center justify-center relative overflow-hidden">
                   <video
                     id="intro-video"
                     src="intro.mp4"
                     poster="memoji.png"
                     playsinline
-                    preload="metadata"
-                    class="w-full h-full object-contain rounded-full bg-black select-none"
+                    preload="auto"
+                    class="w-full h-full object-contain rounded-full mix-blend-lighten select-none"
                   ></video>
                 </div>
               </button>
@@ -820,10 +808,12 @@
         playIcon.classList.toggle('hidden', active);
         stopIcon.classList.toggle('hidden', !active);
         btnLabel.textContent = active ? 'Stop Intro' : 'Play Intro';
-        statusBadge.textContent = active ? 'PLAYING...' : 'TAP TO WATCH';
-        statusBadge.className = active
-          ? 'px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 font-semibold'
-          : 'px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (statusBadge) {
+          statusBadge.textContent = active ? 'PLAYING...' : 'TAP TO WATCH';
+          statusBadge.className = active
+            ? 'px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 font-semibold'
+            : 'px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        }
       }
 
       function stopVoiceIntro() {
@@ -845,7 +835,9 @@
         introVideo.muted = false;
         introVideo.play().then(() => {
           setSpeakingUI(true);
-          caption.innerHTML = `&ldquo;Hey, I&rsquo;m Jagadish, a Software and Reliability Engineer. Explore my work below, or ask my AI chatbot for more details!&rdquo;`;
+          if (caption) {
+            caption.innerHTML = `&ldquo;Hey, I&rsquo;m Jagadish, a Software and Reliability Engineer. Explore my work below, or ask my AI chatbot for more details!&rdquo;`;
+          }
         }).catch(() => {
           showToast('Tap again to play intro with sound.');
         });
@@ -854,7 +846,9 @@
       if (introVideo) {
         introVideo.addEventListener('ended', () => {
           setSpeakingUI(false);
-          caption.innerHTML = `&ldquo;Want to dive deeper? Click <strong class="text-cyan-600 dark:text-cyan-400">Open AI</strong> or <strong class="text-cyan-600 dark:text-cyan-400">Ask Jagadish&rsquo;s AI</strong> in the bottom right!&rdquo;`;
+          if (caption) {
+            caption.innerHTML = `&ldquo;Want to dive deeper? Click <strong class="text-cyan-600 dark:text-cyan-400">Open AI</strong> or <strong class="text-cyan-600 dark:text-cyan-400">Ask Jagadish&rsquo;s AI</strong> in the bottom right!&rdquo;`;
+          }
         });
       }
 
