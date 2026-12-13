@@ -76,7 +76,7 @@
       box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.14);
     }
 
-    /* 3D Interactive Memoji Stage */
+    /* 3D Interactive Avatar Stage */
     .avatar-scene {
       perspective: 1100px;
     }
@@ -93,15 +93,6 @@
 
     .avatar-layer-front {
       transform: translateZ(52px);
-    }
-
-    .avatar-float {
-      animation: avatarFloat 4.2s ease-in-out infinite;
-    }
-
-    @keyframes avatarFloat {
-      0%, 100% { transform: translateY(0px) translateZ(42px); }
-      50% { transform: translateY(-9px) translateZ(42px); }
     }
 
     .speaking-ring {
@@ -342,7 +333,7 @@
           </div>
         </div>
 
-        <!-- Right Column: 3D Interactive Memoji & Voice Intro -->
+        <!-- Right Column: 3D Interactive Talking Avatar Video -->
         <div class="lg:col-span-5 flex justify-center">
           <div id="avatar-scene" class="avatar-scene w-full max-w-sm">
             <div id="avatar-card-3d" class="avatar-card-3d relative glass-card rounded-3xl p-6 sm:p-7 border border-cyan-400/30 shadow-2xl shadow-cyan-500/10 flex flex-col items-center text-center">
@@ -353,49 +344,24 @@
                   3D INTERACTIVE INTRO
                 </span>
                 <span id="voice-status-badge" class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  TAP TO LISTEN
+                  TAP TO WATCH
                 </span>
               </div>
 
-              <!-- 3D Floating Memoji Stage -->
-              <button id="avatar-speak-trigger" type="button" aria-label="Play Jagadish's Voice Introduction" class="relative group cursor-pointer focus:outline-none my-2">
+              <!-- 3D Talking Video Stage -->
+              <button id="avatar-speak-trigger" type="button" aria-label="Play Jagadish's Video Introduction" class="relative group cursor-pointer focus:outline-none my-2">
                 <!-- Speaking Pulse Ring -->
                 <div class="speaking-ring absolute -inset-3 rounded-full border-2 border-cyan-400/80 pointer-events-none"></div>
                 <!-- Holographic Glow Disc -->
-                <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-emerald-500/20 border border-cyan-400/40 shadow-inner flex items-center justify-center relative overflow-visible">
-                  <!-- Memoji Image -->
-                  <img
-                    id="memoji-img"
-                    src="memoji.png"
-                    alt="Jagadish Chitturi 3D Memoji"
-                    class="avatar-float w-40 h-40 sm:w-44 sm:h-44 object-contain drop-shadow-[0_18px_24px_rgba(56,189,248,0.35)] select-none"
-                    onerror="this.classList.add('hidden'); document.getElementById('memoji-fallback').classList.remove('hidden');"
-                  />
-                  <!-- Built-in 3D Stylized Fallback Avatar -->
-                  <div id="memoji-fallback" class="hidden avatar-float w-36 h-36 flex items-center justify-center">
-                    <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-[0_14px_20px_rgba(56,189,248,0.35)]">
-                      <defs>
-                        <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#eab68a"/>
-                          <stop offset="100%" stop-color="#c68652"/>
-                        </linearGradient>
-                        <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#38bdf8"/>
-                          <stop offset="100%" stop-color="#6366f1"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M28 152 C34 118, 126 118, 132 152 Z" fill="url(#hoodieGrad)"/>
-                      <rect x="68" y="102" width="24" height="22" rx="10" fill="#c68652"/>
-                      <ellipse cx="80" cy="70" rx="34" ry="38" fill="url(#skinGrad)"/>
-                      <path d="M46 64 C46 34, 114 34, 114 64 C110 48, 96 42, 80 42 C64 42, 50 48, 46 64 Z" fill="#1e293b"/>
-                      <rect x="54" y="61" width="21" height="14" rx="5" fill="rgba(15,23,42,0.2)" stroke="#0f172a" stroke-width="2.5"/>
-                      <rect x="85" y="61" width="21" height="14" rx="5" fill="rgba(15,23,42,0.2)" stroke="#0f172a" stroke-width="2.5"/>
-                      <line x1="75" y1="67" x2="85" y2="67" stroke="#0f172a" stroke-width="2.5"/>
-                      <circle cx="64.5" cy="68" r="2.6" fill="#0f172a"/>
-                      <circle cx="95.5" cy="68" r="2.6" fill="#0f172a"/>
-                      <path d="M68 85 Q80 94 92 85" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
-                  </div>
+                <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-black border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(56,189,248,0.22)] flex items-center justify-center relative overflow-hidden">
+                  <video
+                    id="intro-video"
+                    src="intro.mp4"
+                    poster="memoji.png"
+                    playsinline
+                    preload="metadata"
+                    class="w-full h-full object-cover rounded-full bg-black select-none"
+                  ></video>
                 </div>
               </button>
 
@@ -424,7 +390,7 @@
                   <svg id="voice-stop-icon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <rect x="6" y="6" width="12" height="12" rx="2"></rect>
                   </svg>
-                  <span id="voice-btn-label">Play Voice Intro</span>
+                  <span id="voice-btn-label">Play Intro</span>
                 </button>
                 <button type="button" onclick="openChatWidget()" class="px-3.5 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-300 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-emerald-300 transition-colors">
                   Open AI
@@ -817,17 +783,15 @@
     const CUSTOM_CHAT_ENDPOINT = "https://portfolio-chat.jagadishch91.workers.dev";
     const apiKey = "";
 
-    const VOICE_INTRO_SCRIPT =
-      "Hi! I'm Jagadish Chitturi, a Software Development and Reliability Engineer in Austin, Texas, with over 5 years of experience in distributed backend systems, AWS cloud observability, and AI automation. Feel free to explore my architectures below—or click Ask Jagadish's AI in the bottom right to chat with my assistant for more details!";
-
     // =========================================================================
-    // 1. 3D INTERACTIVE MEMOJI TILT & VOICE INTRODUCTION
+    // 1. 3D INTERACTIVE TALKING VIDEO AVATAR
     // =========================================================================
     function init3DAvatar() {
       const scene = document.getElementById('avatar-scene');
       const card = document.getElementById('avatar-card-3d');
       const voiceBtn = document.getElementById('voice-intro-btn');
       const avatarTrigger = document.getElementById('avatar-speak-trigger');
+      const introVideo = document.getElementById('intro-video');
       const playIcon = document.getElementById('voice-play-icon');
       const stopIcon = document.getElementById('voice-stop-icon');
       const btnLabel = document.getElementById('voice-btn-label');
@@ -836,6 +800,7 @@
 
       if (!scene || !card) return;
 
+      // Smooth 3D Mouse Tilt
       scene.addEventListener('mousemove', (e) => {
         const rect = scene.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -854,53 +819,43 @@
         card.classList.toggle('is-speaking', active);
         playIcon.classList.toggle('hidden', active);
         stopIcon.classList.toggle('hidden', !active);
-        btnLabel.textContent = active ? 'Stop Intro' : 'Play Voice Intro';
-        statusBadge.textContent = active ? 'SPEAKING...' : 'TAP TO LISTEN';
+        btnLabel.textContent = active ? 'Stop Intro' : 'Play Intro';
+        statusBadge.textContent = active ? 'PLAYING...' : 'TAP TO WATCH';
         statusBadge.className = active
           ? 'px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 font-semibold'
           : 'px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
       }
 
       function stopVoiceIntro() {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
+        if (introVideo) {
+          introVideo.pause();
+          introVideo.currentTime = 0;
         }
         setSpeakingUI(false);
       }
 
       function toggleVoiceIntro() {
-        if (!('speechSynthesis' in window)) {
-          showToast('Voice playback is not supported in this browser.');
-          return;
-        }
-
+        if (!introVideo) return;
         if (isSpeaking) {
           stopVoiceIntro();
           return;
         }
 
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(VOICE_INTRO_SCRIPT);
-        utterance.rate = 1.0;
-        utterance.pitch = 1.0;
-
-        const voices = window.speechSynthesis.getVoices();
-        const preferred = voices.find(v =>
-          /en(-|_)US/i.test(v.lang) && /(Google|Samantha|Alex|Daniel|Natural|Aria|Guy)/i.test(v.name)
-        ) || voices.find(v => /^en/i.test(v.lang));
-        if (preferred) utterance.voice = preferred;
-
-        utterance.onstart = () => {
+        introVideo.currentTime = 0;
+        introVideo.muted = false;
+        introVideo.play().then(() => {
           setSpeakingUI(true);
-          caption.innerHTML = `&ldquo;${VOICE_INTRO_SCRIPT}&rdquo;`;
-        };
-        utterance.onend = () => {
+          caption.innerHTML = `&ldquo;Hey, I&rsquo;m Jagadish, a Software and Reliability Engineer. Explore my work below, or ask my AI chatbot for more details!&rdquo;`;
+        }).catch(() => {
+          showToast('Tap again to play intro with sound.');
+        });
+      }
+
+      if (introVideo) {
+        introVideo.addEventListener('ended', () => {
           setSpeakingUI(false);
           caption.innerHTML = `&ldquo;Want to dive deeper? Click <strong class="text-cyan-600 dark:text-cyan-400">Open AI</strong> or <strong class="text-cyan-600 dark:text-cyan-400">Ask Jagadish&rsquo;s AI</strong> in the bottom right!&rdquo;`;
-        };
-        utterance.onerror = () => setSpeakingUI(false);
-
-        window.speechSynthesis.speak(utterance);
+        });
       }
 
       voiceBtn.addEventListener('click', toggleVoiceIntro);
